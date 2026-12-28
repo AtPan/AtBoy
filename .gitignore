@@ -1,0 +1,8 @@
+*.o
+*.d
+*.gb
+compile_commands.json
+bin/*
+test/sm83_log/*
+.clang-format
+.cache/*
