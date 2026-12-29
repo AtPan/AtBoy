@@ -3,6 +3,6 @@
 *.gb
 compile_commands.json
 bin/*
-test/sm83_log/*
+test/*
 .clang-format
 .cache/*

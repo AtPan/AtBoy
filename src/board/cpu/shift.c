@@ -22,27 +22,31 @@ void atboy_rrca(struct atboy_system *atboy) {
 
 void atboy_rla(struct atboy_system *atboy) {
     uint8_t a = atboy->cpu.regs.a;
-    uint8_t c = a & 0x80;
-    a = (uint8_t)(a << 1);
-    a |= ((atboy->cpu.regs.f & ATBOY_CARRY_FLAG) ? 1 : 0);
+    uint8_t res;
+    uint8_t c = atboy->cpu.regs.f & ATBOY_CARRY_FLAG;
 
-    atboy->cpu.regs.f = c >> 3;
+    res = (uint8_t)(a << 1) | (uint8_t)(c >> 4);
+
+    atboy->cpu.regs.a = res;
+    atboy->cpu.regs.f = (uint8_t)((a & 0x80) >> 3);
 }
 
 void atboy_rra(struct atboy_system *atboy) {
     uint8_t a = atboy->cpu.regs.a;
-    uint8_t c = a & 1;
-    a >>= 1;
-    a |= ((atboy->cpu.regs.f & ATBOY_CARRY_FLAG) ? 1 : 0);
+    uint8_t res;
+    uint8_t c = atboy->cpu.regs.f & ATBOY_CARRY_FLAG;
 
-    atboy->cpu.regs.f = c ? ATBOY_CARRY_FLAG : 0;
+    res = (uint8_t)(a >> 1) | (uint8_t)(c << 3);
+
+    atboy->cpu.regs.a = res;
+    atboy->cpu.regs.f = (uint8_t)((a & 0x01) << 4);
 }
 
 void atboy_daa(struct atboy_system *atboy) {
     uint8_t adj = 0;
     uint8_t a = atboy->cpu.regs.a;
     uint16_t res;
-    uint8_t f = 0;
+    uint8_t f = atboy->cpu.regs.f & (ATBOY_SUB_FLAG | ATBOY_CARRY_FLAG);
 
     if (atboy->cpu.regs.f & ATBOY_SUB_FLAG) {
         if (atboy->cpu.regs.f & ATBOY_HCARRY_FLAG) {
@@ -63,7 +67,7 @@ void atboy_daa(struct atboy_system *atboy) {
         res = a + adj;
     }
 
-    if (res == 0) {
+    if ((uint8_t)(res & 0x00ffu) == 0) {
         f |= ATBOY_ZERO_FLAG;
     }
     if (res > 0x00ffu) {
