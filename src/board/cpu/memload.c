@@ -130,7 +130,7 @@ void atboy_write_r8_i8(struct atboy_system *atboy, enum r16code dst, int high) {
         target = high ? &atboy->cpu.regs.e : &atboy->cpu.regs.d;
         break;
     case RRCODE_HL:
-        target = high ? &atboy->cpu.regs.h : &atboy->cpu.regs.l;
+        target = high ? &atboy->cpu.regs.l : &atboy->cpu.regs.h;
         break;
     case RRCODE_SP:
         if (high) {
