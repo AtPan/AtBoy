@@ -196,6 +196,18 @@ extern void atboy_rla(struct atboy_system *atboy);
  * @note Flags Affected: Z=0 N=0 H=0 C
  */
 extern void atboy_rra(struct atboy_system *atboy);
+
+/**
+ * @brief Adjusts register A to BCD
+ *
+ * @details Adjusts result of arithmetic expression (which started in BCD) back
+ * into BCD.
+ *
+ * @param[in] atboy->cpu.regs.a Result of arithmetic from BCD operands
+ * @param[out] atboy->cpu.regs.a Register value in BCD
+ *
+ * @note Flags Affected: Z H=0 C
+ */
 extern void atboy_daa(struct atboy_system *atboy);
 
 #endif

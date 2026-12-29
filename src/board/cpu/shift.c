@@ -46,7 +46,7 @@ void atboy_daa(struct atboy_system *atboy) {
     uint8_t adj = 0;
     uint8_t a = atboy->cpu.regs.a;
     uint16_t res;
-    uint8_t f = 0;
+    uint8_t f = atboy->cpu.regs.f & (ATBOY_SUB_FLAG | ATBOY_CARRY_FLAG);
 
     if (atboy->cpu.regs.f & ATBOY_SUB_FLAG) {
         if (atboy->cpu.regs.f & ATBOY_HCARRY_FLAG) {
@@ -67,7 +67,7 @@ void atboy_daa(struct atboy_system *atboy) {
         res = a + adj;
     }
 
-    if (res == 0) {
+    if ((uint8_t)(res & 0x00ffu) == 0) {
         f |= ATBOY_ZERO_FLAG;
     }
     if (res > 0x00ffu) {
