@@ -299,14 +299,14 @@ void atboy_execute_opcode(struct atboy_system *atboy) {
             break;
         case 0x02:
             // LDC [a16], A => LD [$FF00+C], A
-            if (op == 0xE0) {
+            if (op == 0xE2) {
                 atboy->bus.A = (uint16_t)0xFF00u + atboy->cpu.regs.c;
                 atboy->bus.D = atboy->cpu.regs.a;
                 atboy_write_u8(&atboy->bus);
                 return;
             }
             // LDC A, [a16] => LD A, [$FF00+C]
-            if (op == 0xF0) {
+            if (op == 0xF2) {
                 atboy->bus.A = (uint16_t)0xFF00u + atboy->cpu.regs.c;
                 atboy_read_u8(&atboy->bus);
                 atboy->cpu.regs.a = atboy->bus.D;
@@ -315,14 +315,14 @@ void atboy_execute_opcode(struct atboy_system *atboy) {
             break;
         case 0x0A:
             // LD [i16], A
-            if (op == 0xE0) {
+            if (op == 0xEA) {
                 atboy->bus.A = atboy->args;
                 atboy->bus.D = atboy->cpu.regs.a;
                 atboy_write_u8(&atboy->bus);
                 return;
             }
             // LD A, [i16]
-            if (op == 0xF0) {
+            if (op == 0xFA) {
                 atboy->bus.A = atboy->args;
                 atboy_read_u8(&atboy->bus);
                 atboy->cpu.regs.a = atboy->bus.D;
