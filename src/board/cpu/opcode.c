@@ -232,7 +232,7 @@ void atboy_execute_opcode(struct atboy_system *atboy) {
     case 0x05:
     case 0x06:
     case 0x07:
-        atboy_write_r8_r8(atboy, OPCODE_SRC_R8CODE(op), OPCODE_DST_R8CODE(op));
+        atboy_write_r8_r8(atboy, OPCODE_DST_R8CODE(op), OPCODE_SRC_R8CODE(op));
         break;
     case 0x08:
         switch (low_nib & 0x08) {
