@@ -14,9 +14,9 @@
   ║                 CPU TEST SUITE                   ║
   ╠══════════════════════════════════════════════════╣
   ║                                                  ║
-  ║          SingleStepTests CPU Validation           ║
+  ║          SingleStepTests CPU Validation          ║
   ║                                                  ║
-  ║          Tests Passed: 139,619 / 244,000          ║
+  ║          Tests Passed: 139,619 / 244,000         ║
   ║     Progress: [████████████░░░░░░░░] 57.22%      ║
   ║                                                  ║
   ╚══════════════════════════════════════════════════╝
