@@ -313,6 +313,28 @@ void atboy_execute_opcode(struct atboy_system *atboy) {
                 return;
             }
             break;
+        case 0x06: {
+            uint8_t c = atboy->cpu.regs.c;
+            atboy->cpu.regs.c = (uint8_t)(atboy->args & 0x00FF);
+            switch (high_nib) {
+            case 0x0C:
+                atboy_add_r8(atboy, RCODE_C);
+                break;
+            case 0x0D:
+                atboy_sub_r8(atboy, RCODE_C);
+                break;
+            case 0x0E:
+                atboy_and_r8(atboy, RCODE_C);
+                break;
+            case 0x0F:
+                atboy_or_r8(atboy, RCODE_C);
+                break;
+            default:
+                __builtin_unreachable();
+            }
+            atboy->cpu.regs.c = c;
+            return;
+        } break;
         case 0x0A:
             // LD [i16], A
             if (op == 0xEA) {
@@ -329,7 +351,28 @@ void atboy_execute_opcode(struct atboy_system *atboy) {
                 return;
             }
             break;
-            break;
+        case 0x0E: {
+            uint8_t c = atboy->cpu.regs.c;
+            atboy->cpu.regs.c = (uint8_t)(atboy->args & 0x00FF);
+            switch (high_nib) {
+            case 0x0C:
+                atboy_add_carry_r8(atboy, RCODE_C);
+                break;
+            case 0x0D:
+                atboy_sub_carry_r8(atboy, RCODE_C);
+                break;
+            case 0x0E:
+                atboy_xor_r8(atboy, RCODE_C);
+                break;
+            case 0x0F:
+                atboy_cp_r8(atboy, RCODE_C);
+                break;
+            default:
+                __builtin_unreachable();
+            }
+            atboy->cpu.regs.c = c;
+            return;
+        } break;
         }
         break;
     }

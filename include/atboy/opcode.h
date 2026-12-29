@@ -139,14 +139,118 @@ extern void atboy_jump(struct atboy_system *atboy);
 
 /* math.c */
 extern void atboy_add_r16(struct atboy_system *atboy, enum r16code src);
-extern void atboy_add_r8(struct atboy_system *atboy, enum r8code dst);
-extern void atboy_add_carry_r8(struct atboy_system *atboy, enum r8code dst);
-extern void atboy_sub_r8(struct atboy_system *atboy, enum r8code dst);
-extern void atboy_sub_carry_r8(struct atboy_system *atboy, enum r8code dst);
-extern void atboy_and_r8(struct atboy_system *atboy, enum r8code dst);
-extern void atboy_xor_r8(struct atboy_system *atboy, enum r8code dst);
-extern void atboy_or_r8(struct atboy_system *atboy, enum r8code dst);
-extern void atboy_cp_r8(struct atboy_system *atboy, enum r8code dst);
+
+/**
+ * @brief Adds r8 to A
+ *
+ * @details Uses r8 to add to A. Stores results in A.
+ * Calculates A = A + r8
+ *
+ * @param[in] atboy The gameboy context instance to use.
+ * @param[in|out] atboy->cpu.regs.a A, left hand side
+ * @param src The r8 of the equation
+ *
+ * @note Flags Affected: Z N=0 H C
+ */
+extern void atboy_add_r8(struct atboy_system *atboy, enum r8code src);
+
+/**
+ * @brief Adds r8 + Cf to A
+ *
+ * @details Uses the carry flag and r8 to add to A. Stores results in A.
+ * Calculates A = A + (r8 + Cf)
+ *
+ * @param[in] atboy The gameboy context instance to use.
+ * @param[in|out] atboy->cpu.regs.a A, left hand side
+ * @param[in] atboy->cpu.regs.f Adds carry flag, if present
+ * @param src The r8 of the equation
+ *
+ * @note Flags Affected: Z N=0 H C
+ */
+extern void atboy_add_carry_r8(struct atboy_system *atboy, enum r8code src);
+
+/**
+ * @brief Subtracts r8 from A
+ *
+ * @details Uses r8 to subtract from A. Stores results in A.
+ * Calculates A = A - r8
+ *
+ * @param[in] atboy The gameboy context instance to use.
+ * @param[in|out] atboy->cpu.regs.a A, left hand side
+ * @param src The r8 of the equation
+ *
+ * @note Flags Affected: Z N=1 H C
+ */
+extern void atboy_sub_r8(struct atboy_system *atboy, enum r8code src);
+
+/**
+ * @brief Subtracts r8 + Cf from A
+ *
+ * @details Uses the carry flag and r8 to subtract from A. Stores results in A.
+ * Calculates A = A - (r8 + Cf)
+ *
+ * @param[in] atboy The gameboy context instance to use.
+ * @param[in|out] atboy->cpu.regs.a A, left hand side
+ * @param[in] atboy->cpu.regs.f Subtracts carry flag, if present
+ * @param src The r8 of the equation
+ *
+ * @note Flags Affected: Z N=1 H C
+ */
+extern void atboy_sub_carry_r8(struct atboy_system *atboy, enum r8code src);
+
+/**
+ * @brief Performs A = A & r8
+ *
+ * @details Calculates bitwose-AND between A and r8, storing the result in A.
+ *
+ * @param[in] atboy The gameboy context instance to use.
+ * @param[in|out] atboy->cpu.regs.a A, left hand side
+ * @param src The r8 of the equation
+ *
+ * @note Flags Affected: Z N=0 H=1 C=0
+ */
+extern void atboy_and_r8(struct atboy_system *atboy, enum r8code src);
+
+/**
+ * @brief Performs A = A ^ r8
+ *
+ * @details Calculates bitwose-XOR between A and r8, storing the result in A.
+ *
+ * @param[in] atboy The gameboy context instance to use.
+ * @param[in|out] atboy->cpu.regs.a A, left hand side
+ * @param src The r8 of the equation
+ *
+ * @note Flags Affected: Z N=0 H=0 C=0
+ */
+extern void atboy_xor_r8(struct atboy_system *atboy, enum r8code src);
+
+/**
+ * @brief Performs A = A | R8
+ *
+ * @details Calculates bitwose-OR between A and r8, storing the result in A.
+ *
+ * @param[in] atboy The gameboy context instance to use.
+ * @param[in|out] atboy->cpu.regs.a A, left hand side
+ * @param src The r8 of the equation
+ *
+ * @note Flags Affected: Z N=0 H=0 C=0
+ */
+extern void atboy_or_r8(struct atboy_system *atboy, enum r8code src);
+
+/**
+ * @brief Compares A to r8
+ *
+ * @details Compares A to r8 by performing A - r8. The result is not stored in
+ * A, but the flags are updated as if the subtraction occured.
+ *
+ * @param[in] atboy The gameboy context instance to use.
+ * @param[in|out] atboy->cpu.regs.a A, left hand side
+ * @param src The r8 of the equation
+ *
+ * @note Flags Affected: Z N=1 H C
+ * @see atboy_sub_r8
+ */
+extern void atboy_cp_r8(struct atboy_system *atboy, enum r8code src);
 
 extern void atboy_inc_r16(struct atboy_system *atboy, enum r16code dst);
 extern void atboy_dec_r16(struct atboy_system *atboy, enum r16code dst);
