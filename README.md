@@ -22,9 +22,6 @@
   ╚══════════════════════════════════════════════════╝
 ```
 
-https://img.shields.io/badge/status-in_development-yellow
-https://img.shields.io/badge/language-C-blue
-
 ---
 
 # Usage
