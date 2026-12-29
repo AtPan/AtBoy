@@ -278,7 +278,59 @@ void atboy_execute_opcode(struct atboy_system *atboy) {
     case 0x0D:
     case 0x0E:
     case 0x0F:
-        // printf("WARNING: Opcode $%02x not supported\n", op);
+        switch (low_nib) {
+        case 0x00: // Too unique, handle independently
+            // LDH [a16], A => LD [$FF00+i8], A
+            if (op == 0xE0) {
+                atboy->bus.A =
+                    (uint16_t)0xFF00u + (uint8_t)(atboy->args & 0x00FF);
+                atboy->bus.D = atboy->cpu.regs.a;
+                atboy_write_u8(&atboy->bus);
+                return;
+            }
+            // LDH A, [a16] => LD A, [$FF00+i8]
+            if (op == 0xF0) {
+                atboy->bus.A =
+                    (uint16_t)0xFF00u + (uint8_t)(atboy->args & 0x00FF);
+                atboy_read_u8(&atboy->bus);
+                atboy->cpu.regs.a = atboy->bus.D;
+                return;
+            }
+            break;
+        case 0x02:
+            // LDC [a16], A => LD [$FF00+C], A
+            if (op == 0xE0) {
+                atboy->bus.A = (uint16_t)0xFF00u + atboy->cpu.regs.c;
+                atboy->bus.D = atboy->cpu.regs.a;
+                atboy_write_u8(&atboy->bus);
+                return;
+            }
+            // LDC A, [a16] => LD A, [$FF00+C]
+            if (op == 0xF0) {
+                atboy->bus.A = (uint16_t)0xFF00u + atboy->cpu.regs.c;
+                atboy_read_u8(&atboy->bus);
+                atboy->cpu.regs.a = atboy->bus.D;
+                return;
+            }
+            break;
+        case 0x0A:
+            // LD [i16], A
+            if (op == 0xE0) {
+                atboy->bus.A = atboy->args;
+                atboy->bus.D = atboy->cpu.regs.a;
+                atboy_write_u8(&atboy->bus);
+                return;
+            }
+            // LD A, [i16]
+            if (op == 0xF0) {
+                atboy->bus.A = atboy->args;
+                atboy_read_u8(&atboy->bus);
+                atboy->cpu.regs.a = atboy->bus.D;
+                return;
+            }
+            break;
+            break;
+        }
         break;
     }
 }
