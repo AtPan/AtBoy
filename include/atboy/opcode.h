@@ -177,6 +177,24 @@ extern void atboy_rrca(struct atboy_system *atboy);
  * @note Flags Affected: Z=0 N=0 H=0 C
  */
 extern void atboy_rla(struct atboy_system *atboy);
+
+/**
+ * @brief Rotates 9-bit C|A structure right by 1
+ *
+ * @details Rotates 8-bit register A by 1, through C (carry flag).
+ * Bit-0 of A rotates into C, and C rotates into bit-7 of A.
+ *
+ * [C] ═> [b7 ═> b6 ═> ... ═> b1 ═> b0]
+ *  ║                                ║
+ *  ╚═════ <══════════════════ <═════╝
+ *
+ * @param[in] atboy->cpu.regs.a 8-bit Register A
+ * @param[in] atboy->cpu.regs.f Carry flag
+ *
+ * @param[out] atboy->cpu.regs.a Result of right-shift by 1
+ *
+ * @note Flags Affected: Z=0 N=0 H=0 C
+ */
 extern void atboy_rra(struct atboy_system *atboy);
 extern void atboy_daa(struct atboy_system *atboy);
 

@@ -33,11 +33,13 @@ void atboy_rla(struct atboy_system *atboy) {
 
 void atboy_rra(struct atboy_system *atboy) {
     uint8_t a = atboy->cpu.regs.a;
-    uint8_t c = a & 1;
-    a >>= 1;
-    a |= ((atboy->cpu.regs.f & ATBOY_CARRY_FLAG) ? 1 : 0);
+    uint8_t res;
+    uint8_t c = atboy->cpu.regs.f & ATBOY_CARRY_FLAG;
 
-    atboy->cpu.regs.f = c ? ATBOY_CARRY_FLAG : 0;
+    res = (uint8_t)(a >> 1) | (uint8_t)(c << 3);
+
+    atboy->cpu.regs.a = res;
+    atboy->cpu.regs.f = (uint8_t)((a & 0x01) << 4);
 }
 
 void atboy_daa(struct atboy_system *atboy) {
