@@ -143,27 +143,26 @@ void atboy_sub_r8(struct atboy_system *atboy, enum r8code dst) {
     atboy->cpu.regs.f = f;
 }
 
-void atboy_sub_carry_r8(struct atboy_system *atboy, enum r8code dst) {
-    uint8_t sval = get_r8_from_code(atboy, dst);
+void atboy_sub_carry_r8(struct atboy_system *atboy, enum r8code src) {
+    uint8_t sval = get_r8_from_code(atboy, src);
 
     uint8_t a = atboy->cpu.regs.a;
-    uint8_t rhs = sval + (atboy->cpu.regs.f & ATBOY_CARRY_FLAG ? 1 : 0);
+    uint16_t rhs = (uint16_t)sval +
+                   (uint16_t)((atboy->cpu.regs.f & ATBOY_CARRY_FLAG) >> 4);
     uint16_t res = a - rhs;
 
     atboy->cpu.regs.a = (uint8_t)(res & 0x00ffu);
 
-    uint8_t f = 0;
-
+    uint8_t f = ATBOY_SUB_FLAG;
     if (atboy->cpu.regs.a == 0) {
         f |= ATBOY_ZERO_FLAG;
     }
-    if (a < rhs) {
+    if (res & 0xFF00u) {
         f |= ATBOY_CARRY_FLAG;
     }
     if ((a & 0x0f) - (sval & 0x0f) < (res & 0x0f)) {
         f |= ATBOY_HCARRY_FLAG;
     }
-    f |= ATBOY_SUB_FLAG;
 
     atboy->cpu.regs.f = f;
 }

@@ -142,7 +142,21 @@ extern void atboy_add_r16(struct atboy_system *atboy, enum r16code src);
 extern void atboy_add_r8(struct atboy_system *atboy, enum r8code dst);
 extern void atboy_add_carry_r8(struct atboy_system *atboy, enum r8code dst);
 extern void atboy_sub_r8(struct atboy_system *atboy, enum r8code dst);
-extern void atboy_sub_carry_r8(struct atboy_system *atboy, enum r8code dst);
+
+/**
+ * @brief Subtracts r8 + Cf from A
+ *
+ * @details Uses the carry flag and r8 to subtract from A. Stores results in A.
+ * Calculates A = A - (r8 + Cf)
+ *
+ * @param[in] atboy The gameboy context instance to use.
+ * @param[in|out] atboy->cpu.regs.a A, left hand side
+ * @param[in] atboy->cpu.regs.f Subtracts carry flag, if present
+ * @param src The r8 of the equation
+ *
+ * @note Flags Affected: Z N=1 H C
+ */
+extern void atboy_sub_carry_r8(struct atboy_system *atboy, enum r8code src);
 extern void atboy_and_r8(struct atboy_system *atboy, enum r8code dst);
 extern void atboy_xor_r8(struct atboy_system *atboy, enum r8code dst);
 extern void atboy_or_r8(struct atboy_system *atboy, enum r8code dst);
