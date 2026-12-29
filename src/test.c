@@ -34,7 +34,7 @@ int main(int argc, const char *argv[]) {
 
     clock_t start = clock();
 
-    for (unsigned int op = 0x40; op <= 0x7F; op++) {
+    for (unsigned int op = 0x00; op <= 0xFF; op++) {
         snprintf(filename, sizeof(filename), SM83_TEST_DIR "%02x.json", op);
 
         extern void __atboy_reset_flat(void);
