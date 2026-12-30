@@ -19,6 +19,7 @@ struct atboy_system {
     struct cpu cpu;
     int stop;
     int halt;
+    int holdhalt;
 };
 
 extern struct atboy_system *atboy_init(struct atboy_system *,

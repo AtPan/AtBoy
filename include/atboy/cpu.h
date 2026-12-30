@@ -8,6 +8,12 @@
 #define ATBOY_HCARRY_FLAG ((uint8_t)0x20u)
 #define ATBOY_CARRY_FLAG ((uint8_t)0x10u)
 
+#define ATBOY_INT_JPAD ((uint8_t)0x10u)
+#define ATBOY_INT_SERIAL ((uint8_t)0x08u)
+#define ATBOY_INT_TIMER ((uint8_t)0x04u)
+#define ATBOY_INT_LCD ((uint8_t)0x02u)
+#define ATBOY_INT_VBLANK ((uint8_t)0x01u)
+
 #define HLREG(h, l)                                                            \
     union {                                                                    \
         struct {                                                               \
@@ -29,6 +35,8 @@ struct cpu {
 
         uint8_t ime;
     } regs;
+    int holdpc;
+    uint16_t doubleint;
 };
 
 #endif

@@ -43,7 +43,13 @@ void atboy_read_opcode(struct atboy_system *atboy) {
 
     atboy->opcode = op;
     atboy->args = 0;
-    atboy->cpu.regs.pc++;
+
+    // HALT BUG
+    if (!atboy->cpu.holdpc)
+        atboy->cpu.regs.pc++;
+    else
+        atboy->cpu.holdpc = 0;
+
     for (unsigned int i = 0; i < args - 1u; i++) {
         atboy->bus.A = atboy->cpu.regs.pc;
         atboy_read_u8(&atboy->bus);
@@ -351,6 +357,12 @@ void atboy_execute_opcode(struct atboy_system *atboy) {
                 return;
             }
             break;
+        case 0x0B:
+            // EI
+            if (op == 0xFB) {
+                atboy->cpu.doubleint = atboy->cpu.regs.pc;
+                atboy->cpu.regs.ime = 1;
+            }
         case 0x0E: {
             uint8_t c = atboy->cpu.regs.c;
             atboy->cpu.regs.c = (uint8_t)(atboy->args & 0x00FF);

@@ -47,6 +47,19 @@ enum r16code {
 extern void atboy_read_opcode(struct atboy_system *atboy);
 
 /**
+ * @brief HALTS the CPU, performing the HALT bug if needed
+ *
+ * @details See [this link](https://gbdev.io/pandocs/halt.html) and [this
+ * link](https://github.com/nitro2k01/little-things-gb/tree/main/double-halt-cancel)
+ * for more information on the HALT instruction and its bug. It is annoyingly
+ * in-depth.
+ *
+ * @param[in] atboy The gameboy context instance to use
+ * @param[out] atboy->halt The new halt state of the system
+ */
+extern void atboy_halt(struct atboy_system *atboy);
+
+/**
  * @brief Executes the opcode in atboy->opcode.
  *
  * @details Executes the gameboy opcode. See the opcode
@@ -136,6 +149,34 @@ extern void atboy_write_r8_i8(struct atboy_system *atboy, enum r16code dst,
 extern void atboy_push8(struct atboy_system *atboy, uint8_t v);
 extern uint8_t atboy_pop8(struct atboy_system *atboy);
 extern void atboy_jump(struct atboy_system *atboy);
+
+/**
+ * @brief Calls the subroutine at 16-bit absolute address
+ *
+ * @details Implementation of mnemonic `CALL i16`. Will push the current
+ * value of pc onto the stack. No other action is taken, the next CPU step
+ * will pull the next opcode from PC.
+ *
+ * @param[in] atboy The gameboy context instance to use.
+ * @param[in] atboy->args The 16-bit immediate address to invoke.
+ * @param[in|out] atboy->cpu.regs.sp Decremented twice for both PC bytes.
+ * @param[out] atboy->cpu.regs.pc The new PC, always atboy->args.
+ */
+extern void atboy_call(struct atboy_system *atboy);
+
+/**
+ * @brief Retrieves the caller's address from stack into PC
+ *
+ * @details Implementation of mnemonic `RET`. Will pop the current
+ * 16-bit value pointed to by SP into PC.
+ *
+ * @param[in] atboy The gameboy context instance to use.
+ * @param[in|out] atboy->cpu.regs.sp Incrememnted twice for both PC bytes.
+ * @param[out] atboy->cpu.regs.pc The new PC, always atboy->args.
+ *
+ * @see atboy_call
+ */
+extern void atboy_return(struct atboy_system *atboy);
 
 /* math.c */
 extern void atboy_add_r16(struct atboy_system *atboy, enum r16code src);

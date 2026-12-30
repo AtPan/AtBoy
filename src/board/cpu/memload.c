@@ -6,9 +6,7 @@
 void atboy_write_r8_r8(struct atboy_system *atboy, enum r8code src,
                        enum r8code dst) {
     if (src == dst && src == RCODE_HLIND) {
-        atboy->halt = 1;
-        // printf("Opcode HALT (%02X) Not fully implemented! %s\n", 0x76,
-        // __func__);
+        atboy_halt(atboy);
         return;
     }
 
