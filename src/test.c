@@ -1,4 +1,5 @@
 #include "test.h"
+#include "atboy/bus.h"
 #include "atboy/system.h"
 #include "cJSON.h"
 #include <stdio.h>
@@ -113,11 +114,8 @@ static int parse_state(const cJSON *json, struct sm83_state *state) {
 #define GET_REG_OPTIONAL(reg)                                                  \
     do {                                                                       \
         const cJSON *tmp = cJSON_GetObjectItemCaseSensitive(json, #reg);       \
-        if (item && !cJSON_IsNumber(tmp)) {                                    \
-            json_error(#reg, tmp);                                             \
-            return 0;                                                          \
-        }                                                                      \
-        state->reg = tmp ? (uint8_t)tmp->valueint : 0;                         \
+        state->reg =                                                           \
+            (uint8_t)((tmp && cJSON_IsNumber(tmp)) ? tmp->valueint : 0);       \
     } while (0)
 
     const cJSON *item;
@@ -148,9 +146,8 @@ static int parse_state(const cJSON *json, struct sm83_state *state) {
     GET_REG(f);
     GET_REG(h);
     GET_REG(l);
-
-    // GET_REG_OPTIONAL(ime);
-    // GET_REG_OPTIONAL(ei);
+    GET_REG(ime);
+    GET_REG_OPTIONAL(ie);
 
 #undef GET_REG
 #undef GET_REG_OPTIONAL
@@ -372,6 +369,10 @@ static int execute_test(struct sm83_test *test) {
     system.cpu.regs.f = test->initial.f;
     system.cpu.regs.h = test->initial.h;
     system.cpu.regs.l = test->initial.l;
+    system.cpu.regs.ime = test->initial.ime;
+    system.bus.A = 0xFFFF;
+    system.bus.D = test->initial.ie;
+    atboy_write_u8(&system.bus);
 
     /* 2. Initialize RAM */
     for (size_t i = 0; i < test->initial.ram_count; i++) {
@@ -443,6 +444,13 @@ static int execute_test(struct sm83_test *test) {
         snprintf(&buf[strlen(buf)], sizeof(buf) - strlen(buf),
                  "Expected l[$%02x], Found l[$%02x]\n", test->final.l,
                  system.cpu.regs.l);
+        fail = 1;
+    }
+
+    if (system.cpu.regs.ime != test->final.ime) {
+        snprintf(&buf[strlen(buf)], sizeof(buf) - strlen(buf),
+                 "Exptected IME[%d], Found IME[%d]\n", test->final.ime,
+                 system.cpu.regs.ime);
         fail = 1;
     }
 

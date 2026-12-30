@@ -26,6 +26,8 @@ struct cpu {
 
         uint16_t sp;
         uint16_t pc;
+
+        uint8_t ime;
     } regs;
 };
 

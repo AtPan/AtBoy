@@ -34,7 +34,7 @@ struct sm83_state {
     uint8_t l;
 
     uint8_t ime;
-    uint8_t ei;
+    uint8_t ie;
 
     struct sm83_ram_entry *ram;
     size_t ram_count;
