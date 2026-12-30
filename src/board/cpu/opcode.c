@@ -117,6 +117,7 @@ void atboy_execute_opcode(struct atboy_system *atboy) {
             // STOP
             if (op == 0x10) {
                 atboy->stop = ~atboy->stop;
+                atboy->bus.ioregs.timer.DIV = 0;
                 return;
             }
             // JR NZ, e8

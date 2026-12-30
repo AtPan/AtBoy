@@ -20,6 +20,9 @@ struct atboy_system {
     int stop;
     int halt;
     int holdhalt;
+    uint8_t div_m_step;
+    uint8_t tima_m_step;
+    uint32_t m_cycles;
 };
 
 extern struct atboy_system *atboy_init(struct atboy_system *,
